@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YeloFast - Premier Delivery Network</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Typography */
+        h1, h2, h3, h4, .brand-font, nav a, .btn-font { font-family: 'Montserrat', sans-serif; }
+        body, p { font-family: 'Roboto', sans-serif; }
+        
+        html { scroll-behavior: smooth; }
+
+        /* Speed Lines Pattern for Hero */
+        .bg-speed {
+            background-color: #FFD300;
+            background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(0,0,0,0.03) 10px, rgba(0,0,0,0.03) 20px);
+        }
+
+        /* Technical Grid Pattern for White Sections */
+        .bg-tech-grid {
+            background-image: radial-gradient(#e5e7eb 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float-slow { animation: float 5s ease-in-out infinite; }
+        
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+        .animate-scroll {
+            animation: scroll 30s linear infinite;
+        }
+
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-white text-black overflow-x-hidden selection:bg-black selection:text-[#FFD300]">
+
+    <!-- NAVIGATION (Jet Black for Contrast) -->
+    <nav class="w-full py-4 px-6 md:px-12 flex justify-between items-center bg-black border-b border-gray-800 sticky top-0 z-50">
+        <!-- Made Logo Clickable (Links to #home) -->
+        <a href="#home" class="flex items-center gap-1 cursor-pointer group">
+            <div class="w-10 h-10 bg-[#FFD300] rounded flex items-center justify-center font-black text-black text-xl brand-font mr-2 group-hover:scale-105 transition-transform">Y</div>
+            <div class="flex flex-col leading-none">
+                <span class="text-xl font-black text-white tracking-tighter uppercase group-hover:text-gray-200 transition-colors">Yelo<span class="text-[#FFD300]">Fast</span></span>
+            </div>
+        </a>
+
+        <div class="hidden lg:flex gap-8 text-sm font-bold text-gray-400 uppercase tracking-widest">
+            <a href="#home" class="hover:text-white transition duration-200">Home</a>
+            <a href="#how-it-works" class="hover:text-white transition duration-200">How It Works</a>
+            <a href="#features" class="hover:text-white transition duration-200">Services</a>
+            <a href="#media" class="hover:text-white transition duration-200">Media</a>
+            <a href="#testimonials" class="hover:text-white transition duration-200">Reviews</a>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <a href="https://play.google.com/store/search?q=yelofast&c=apps" target="_blank" class="bg-[#FFD300] text-black px-6 py-3 rounded-md text-sm font-bold hover:bg-white transition transform active:scale-95 flex items-center gap-2">
+                <i class="fab fa-google-play"></i> Download App
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION (Dominant Brand Yellow) -->
+    <header id="home" class="relative w-full pt-16 pb-20 lg:pt-20 lg:pb-24 overflow-hidden bg-speed">
+        
+        <div class="container mx-auto px-6 md:px-12 grid lg:grid-cols-2 gap-12 items-center relative z-10">
+            <!-- Left: Text -->
+            <div class="max-w-2xl space-y-6">
+                <div class="inline-block bg-black text-white px-4 py-1.5 rounded-sm text-xs font-bold uppercase tracking-widest mb-2">
+                    <!-- Changed from Bikaner's to India's -->
+                    <i class="fas fa-bolt text-[#FFD300] mr-2"></i> India's Fastest Network
+                </div>
+                
+                <h1 class="text-5xl lg:text-7xl font-black leading-[0.95] text-black uppercase tracking-tight">
+                    Deliver <br>
+                    <span class="text-white drop-shadow-md">Anything.</span><br>
+                    Anywhere.
+                </h1>
+                
+                <p class="text-xl text-black font-medium leading-relaxed max-w-lg border-l-4 border-black pl-6 mt-6">
+                    <!-- Updated copy for national scale -->
+                    We don't just move packages. We move business. The #1 point-to-point delivery network for your city.
+                </p>
+
+                <!-- Actions -->
+                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                     <a href="https://play.google.com/store/search?q=yelofast&c=apps" target="_blank" class="flex items-center justify-center gap-3 bg-black text-white px-8 py-4 rounded-md font-bold text-lg hover:bg-gray-800 transition shadow-2xl border-2 border-black">
+                        <span>Get Started</span>
+                        <i class="fas fa-arrow-right text-[#FFD300]"></i>
+                    </a>
+                    <div class="flex items-center gap-3 px-4 py-2 border-2 border-black rounded-md bg-white/10 backdrop-blur-sm">
+                        <div class="text-2xl font-black">500+</div>
+                        <p class="text-xs font-bold uppercase leading-tight">Active<br>Partners</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Phone Mockup -->
+            <!-- FIX: Completely centered and scaled down to prevent clipping on laptops/mobile -->
+            <div class="relative flex justify-center items-center mt-10 lg:mt-0">
+                <!-- Circular Element behind phone -->
+                <!-- Reduced size: Mobile 320px, Laptop 400px, Large Desktop 550px -->
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[320px] lg:w-[400px] lg:h-[400px] 2xl:w-[550px] 2xl:h-[550px] border-[20px] border-white/20 rounded-full"></div>
+                
+                <!-- Wrapper for Phone and Badge to constrain positioning -->
+                <div class="relative">
+                    <!-- Phone Frame -->
+                    <!-- Reduced size: Mobile 260px width, Laptop 280px width, Large Desktop 320px width -->
+                    <div class="relative bg-black rounded-[2.5rem] lg:rounded-[3rem] border-[8px] border-black w-[260px] h-[520px] lg:w-[280px] lg:h-[560px] 2xl:w-[320px] 2xl:h-[640px] shadow-2xl overflow-hidden z-20 ring-4 ring-black/20 transform transition-transform duration-500 hover:scale-[1.02]">
+                        <div class="bg-white w-full h-full relative flex flex-col">
+                            <!-- App Header -->
+                            <div class="bg-black p-5 pt-10 pb-5 rounded-b-3xl shadow-lg relative z-10">
+                                <div class="flex justify-between items-center text-white">
+                                    <div>
+                                        <p class="text-[10px] text-[#FFD300] uppercase font-bold tracking-wider">Dashboard</p>
+                                        <!-- Changed Hello Bikaner to Hello India -->
+                                        <p class="font-bold flex items-center gap-1 text-base">Hello, India! <i class="fas fa-hand-sparkles text-[#FFD300]"></i></p>
+                                    </div>
+                                    <div class="w-8 h-8 border border-gray-700 rounded-full flex items-center justify-center text-white"><i class="fas fa-user text-xs"></i></div>
+                                </div>
+                                <!-- Quick Actions Row inside Header -->
+                                <div class="flex gap-3 mt-4">
+                                    <div class="bg-[#FFD300] text-black px-3 py-2 rounded-lg text-xs font-bold flex-1 text-center shadow-md">
+                                        <i class="fas fa-box mb-1 block text-base"></i> Send
+                                    </div>
+                                    <div class="bg-gray-800 text-white px-3 py-2 rounded-lg text-xs font-bold flex-1 text-center">
+                                        <i class="fas fa-shopping-bag mb-1 block text-base"></i> Shop
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Map Layer -->
+                            <div class="absolute inset-0 z-0 bg-gray-100">
+                                <!-- Mock Roads -->
+                                <div class="absolute top-0 left-1/3 w-4 h-full bg-white border-x border-gray-200"></div>
+                                <div class="absolute top-1/2 left-0 w-full h-4 bg-white border-y border-gray-200 transform -rotate-12"></div>
+                                
+                                <!-- Route Line -->
+                                <svg class="absolute inset-0 w-full h-full pointer-events-none z-10">
+                                    <path d="M100 200 Q 150 300 200 450" stroke="#000" stroke-width="4" stroke-dasharray="8 4" fill="none" />
+                                </svg>
+                            </div>
+
+                            <!-- Pickup Marker (Store) -->
+                            <div class="absolute top-[160px] left-[70px] z-10 flex flex-col items-center">
+                                <div class="bg-white px-2 py-1 rounded shadow text-[10px] font-bold mb-1 whitespace-nowrap">Local Shop</div>
+                                <div class="w-3 h-3 bg-black rounded-full border-2 border-white"></div>
+                            </div>
+
+                            <!-- Active Order Card inside Phone -->
+                            <div class="absolute bottom-5 left-3 right-3 bg-black text-white p-3 rounded-xl shadow-xl z-20 border-t-4 border-[#FFD300]">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-[9px] font-bold bg-[#FFD300] text-black px-2 py-0.5 rounded">ON ROUTE</span>
+                                    <span class="text-[10px] font-bold text-gray-400">Arriving in 8m</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 bg-gray-800 rounded-lg flex items-center justify-center text-[#FFD300]">
+                                        <i class="fas fa-shopping-basket text-xs"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-xs">Daily Groceries</h4>
+                                        <p class="text-[10px] text-gray-400">To: Sector 5, Home</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Rider Icon (Moving) -->
+                            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 mt-10">
+                                <div class="w-14 h-14 bg-black/10 rounded-full animate-ping absolute"></div>
+                                <div class="w-8 h-8 bg-[#FFD300] border-2 border-white rounded-full flex items-center justify-center text-black relative shadow-xl z-20 transform -rotate-12">
+                                    <i class="fas fa-motorcycle text-[10px]"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Floating Badge -->
+                    <!-- FIX: Positioned relative to the wrapper div (phone width), not the main container -->
+                    <!-- This keeps it close to the phone on all screen sizes -->
+                    <div class="absolute top-10 -right-4 lg:-right-12 bg-black text-white p-3 rounded-lg shadow-xl z-30 flex items-center gap-3 animate-float-slow max-w-[140px] border-l-4 border-[#FFD300]">
+                        <div>
+                            <p class="font-black text-xl leading-none">30<span class="text-[#FFD300] text-xs">min</span></p>
+                            <p class="text-[9px] font-bold uppercase text-gray-400 tracking-wider">Delivery Promise</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bottom Edge Design -->
+        <div class="absolute bottom-0 left-0 w-full h-16 bg-gradient-to-t from-black to-transparent opacity-20"></div>
+    </header>
+
+    <!-- STATS STRIP (Black & Yellow) -->
+    <section class="bg-black text-white py-10 relative z-20 border-y border-gray-800">
+        <div class="container mx-auto px-6 md:px-12">
+            <!-- Changed layout from justify-between to justify-center with gaps for better alignment -->
+            <div class="flex flex-wrap justify-center items-center text-center md:text-left gap-12 lg:gap-24">
+                <div class="flex items-center gap-4">
+                    <i class="fas fa-users text-4xl text-[#FFD300]"></i>
+                    <div>
+                        <p class="text-2xl font-black">10,000+</p>
+                        <p class="text-xs font-bold uppercase text-gray-500 tracking-widest">Customers</p>
+                    </div>
+                </div>
+                <div class="hidden md:block w-px h-10 bg-gray-800"></div>
+                <div class="flex items-center gap-4">
+                    <i class="fas fa-store text-4xl text-[#FFD300]"></i>
+                    <div>
+                        <p class="text-2xl font-black">500+</p>
+                        <p class="text-xs font-bold uppercase text-gray-500 tracking-widest">Merchants</p>
+                    </div>
+                </div>
+                <div class="hidden md:block w-px h-10 bg-gray-800"></div>
+                <div class="flex items-center gap-4">
+                    <i class="fas fa-check-circle text-4xl text-[#FFD300]"></i>
+                    <div>
+                        <p class="text-2xl font-black">100%</p>
+                        <p class="text-xs font-bold uppercase text-gray-500 tracking-widest">Reliability</p>
+                    </div>
+                </div>
+                <div class="hidden md:block w-px h-10 bg-gray-800"></div>
+                <div class="flex items-center gap-4">
+                    <i class="fas fa-clock text-4xl text-[#FFD300]"></i>
+                    <div>
+                        <p class="text-2xl font-black">30m</p>
+                        <p class="text-xs font-bold uppercase text-gray-500 tracking-widest">Avg. Delivery</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUSTED PARTNERS TICKER -->
+    <div class="bg-white py-4 overflow-hidden border-b border-gray-200">
+        <div class="flex animate-scroll hover:pause w-max">
+            <!-- Slide 1 -->
+            <div class="flex items-center gap-16 px-8 whitespace-nowrap shrink-0">
+                 <span class="text-gray-400 font-bold text-lg uppercase tracking-widest"><i class="fas fa-star text-[#FFD300] mr-2"></i> Local Sweets</span>
+                 <span class="text-gray-400 font-bold text-lg uppercase tracking-widest"><i class="fas fa-star text-[#FFD300] mr-2"></i> Medical Hub</span>
+                 <span class="text-gray-400 font-bold text-lg uppercase tracking-widest"><i class="fas fa-star text-[#FFD300] mr-2"></i> Fresh Mart</span>
+                 <span class="text-gray-400 font-bold text-lg uppercase tracking-widest"><i class="fas fa-star text-[#FFD300] mr-2"></i> Tech Zone</span>
+                 <span class="text-gray-400 font-bold text-lg uppercase tracking-widest"><i class="fas fa-star text-[#FFD300] mr-2"></i> City Pharma</span>
+            </div>
+            <!-- Slide 2 (Duplicate for Seamless Loop) -->
+            <div class="flex items-center gap-16 px-8 whitespace-nowrap shrink-0">
+                 <span class="text-gray-400 font-bold text-lg uppercase tracking-widest"><i class="fas fa-star text-[#FFD300] mr-2"></i> Local Sweets</span>
+                 <span class="text-gray-400 font-bold text-lg uppercase tracking-widest"><i class="fas fa-star text-[#FFD300] mr-2"></i> Medical Hub</span>
+                 <span class="text-gray-400 font-bold text-lg uppercase tracking-widest"><i class="fas fa-star text-[#FFD300] mr-2"></i> Fresh Mart</span>
+                 <span class="text-gray-400 font-bold text-lg uppercase tracking-widest"><i class="fas fa-star text-[#FFD300] mr-2"></i> Tech Zone</span>
+                 <span class="text-gray-400 font-bold text-lg uppercase tracking-widest"><i class="fas fa-star text-[#FFD300] mr-2"></i> City Pharma</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- HOW IT WORKS (New Section for Clarity) -->
+    <section id="how-it-works" class="py-24 bg-white bg-tech-grid">
+        <div class="container mx-auto px-6 md:px-12 text-center">
+            <span class="bg-black text-white px-3 py-1 text-xs font-bold uppercase tracking-widest">Simple Process</span>
+            <h2 class="text-4xl lg:text-5xl font-black mt-4 text-black uppercase tracking-tight mb-16">How We Move It</h2>
+
+            <div class="grid md:grid-cols-3 gap-12 relative">
+                <!-- Connecting Line (Desktop) -->
+                <div class="hidden md:block absolute top-12 left-0 w-full h-1 bg-gray-200 -z-10"></div>
+
+                <!-- Step 1 -->
+                <div class="relative bg-white p-6 pt-0">
+                    <div class="w-24 h-24 bg-[#FFD300] rounded-full border-4 border-white flex items-center justify-center text-4xl font-black mx-auto mb-6 shadow-xl relative z-10">1</div>
+                    <h3 class="text-xl font-bold uppercase mb-2">Book</h3>
+                    <p class="text-gray-500">Open the app, select pickup and drop location. Enter package details.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative bg-white p-6 pt-0">
+                     <div class="w-24 h-24 bg-black text-[#FFD300] rounded-full border-4 border-white flex items-center justify-center text-4xl font-black mx-auto mb-6 shadow-xl relative z-10">2</div>
+                    <h3 class="text-xl font-bold uppercase mb-2">Pickup</h3>
+                    <p class="text-gray-500">Our nearest rider accepts the order and reaches your location in minutes.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative bg-white p-6 pt-0">
+                     <div class="w-24 h-24 bg-[#FFD300] rounded-full border-4 border-white flex items-center justify-center text-4xl font-black mx-auto mb-6 shadow-xl relative z-10">3</div>
+                    <h3 class="text-xl font-bold uppercase mb-2">Delivered</h3>
+                    <p class="text-gray-500">Track in real-time. Package delivered safely. Payment via cash or online.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION (Industrial Look) -->
+    <section id="features" class="py-24 bg-gray-50">
+        <div class="container mx-auto px-6 md:px-12">
+            <div class="mb-16">
+                <span class="bg-black text-white px-3 py-1 text-xs font-bold uppercase tracking-widest">Our Services</span>
+                <h2 class="text-4xl lg:text-5xl font-black mt-4 text-black uppercase tracking-tight">Built for <br>Speed & Scale.</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-white p-8 border-2 border-black hover:bg-black hover:text-white transition duration-300 group shadow-lg hover:shadow-2xl">
+                    <div class="w-12 h-12 bg-[#FFD300] flex items-center justify-center text-black text-2xl mb-6 font-bold border border-black group-hover:border-white">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3 class="text-xl font-black mb-3 uppercase">Instant Delivery</h3>
+                    <p class="text-sm text-gray-600 group-hover:text-gray-300 font-medium leading-relaxed">Point-to-point delivery within city limits. We pick up and drop off instantly.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white p-8 border-2 border-black hover:bg-black hover:text-white transition duration-300 group shadow-lg hover:shadow-2xl">
+                    <div class="w-12 h-12 bg-[#FFD300] flex items-center justify-center text-black text-2xl mb-6 font-bold border border-black group-hover:border-white">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <h3 class="text-xl font-black mb-3 uppercase">Cost Efficient</h3>
+                    <p class="text-sm text-gray-600 group-hover:text-gray-300 font-medium leading-relaxed">Pricing designed for your budget. Zero hidden fees, just flat affordable rates.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white p-8 border-2 border-black hover:bg-black hover:text-white transition duration-300 group shadow-lg hover:shadow-2xl">
+                    <div class="w-12 h-12 bg-[#FFD300] flex items-center justify-center text-black text-2xl mb-6 font-bold border border-black group-hover:border-white">
+                        <i class="fas fa-map"></i>
+                    </div>
+                    <h3 class="text-xl font-black mb-3 uppercase">Live Tracking</h3>
+                    <p class="text-sm text-gray-600 group-hover:text-gray-300 font-medium leading-relaxed">Watch your rider in real-time. GPS accuracy so you never have to guess.</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white p-8 border-2 border-black hover:bg-black hover:text-white transition duration-300 group shadow-lg hover:shadow-2xl">
+                    <div class="w-12 h-12 bg-[#FFD300] flex items-center justify-center text-black text-2xl mb-6 font-bold border border-black group-hover:border-white">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3 class="text-xl font-black mb-3 uppercase">For Business</h3>
+                    <p class="text-sm text-gray-600 group-hover:text-gray-300 font-medium leading-relaxed">Fleet management, add employees, manage accounts & contacts.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BRAND STORY (Black Section) -->
+    <section id="about" class="py-24 bg-black text-white relative overflow-hidden">
+        <!-- Background Accent -->
+        <div class="absolute top-0 right-0 w-1/3 h-full bg-[#FFD300] opacity-10 skew-x-12 transform origin-top-right"></div>
+        
+        <div class="container mx-auto px-6 md:px-12 grid md:grid-cols-2 gap-16 items-center relative z-10">
+            <div>
+                <span class="text-[#FFD300] font-bold uppercase tracking-widest text-sm">Since 2019</span>
+                <h2 class="text-4xl lg:text-6xl font-black mt-2 mb-6 uppercase leading-none">Vocal for <br><span class="text-[#FFD300]">Local.</span></h2>
+                <p class="text-lg text-gray-400 mb-8 leading-relaxed max-w-md">
+                    <!-- Updated copy -->
+                    We aren't just an app; we are a logistics movement. YeloFast empowers 500+ local shopkeepers across India to compete with global giants by providing instant delivery infrastructure.
+                </p>
+                
+                <div class="space-y-4">
+                    <div class="flex items-center gap-4 p-4 border border-gray-800 rounded bg-gray-900/50">
+                        <i class="fas fa-hand-holding-heart text-[#FFD300] text-xl"></i>
+                        <span class="font-bold">Pandemic Relief Partner</span>
+                    </div>
+                     <div class="flex items-center gap-4 p-4 border border-gray-800 rounded bg-gray-900/50">
+                        <i class="fas fa-percentage text-[#FFD300] text-xl"></i>
+                        <span class="font-bold">Zero Commission on Self-Delivery</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="relative">
+                <!-- Image Frame -->
+                <div class="absolute top-4 left-4 w-full h-full border-4 border-[#FFD300] z-0"></div>
+                <!-- Authentic Indian Market Image (Updated Source) -->
+                <img src="https://images.unsplash.com/photo-1587560699334-cc4da63c24d9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                     onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-[500px] bg-gray-800 flex items-center justify-center relative z-10\'><i class=\'fas fa-store text-6xl text-gray-600\'></i></div>'"
+                     alt="Indian Delivery Scene" 
+                     class="relative z-10 w-full h-[500px] object-cover grayscale contrast-125 shadow-2xl">
+            </div>
+        </div>
+    </section>
+
+    <!-- MEDIA SECTION (New Addition based on Original Site) -->
+    <section id="media" class="py-24 bg-white relative">
+        <div class="container mx-auto px-6 md:px-12">
+            <h2 class="text-4xl font-black mb-16 text-center uppercase">In The News</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Media Card 1 -->
+                <div class="border-2 border-black p-6 hover:bg-[#FFD300] transition duration-300 group">
+                    <p class="text-xs font-bold text-gray-500 group-hover:text-black mb-2 uppercase">March 4, 2022</p>
+                    <h3 class="text-2xl font-black mb-4 uppercase">Rajasthan Patrika</h3>
+                    <p class="text-sm font-medium leading-relaxed group-hover:text-black">
+                        "Mobile App will be launched on 6th March. Along with providing Home Delivery Services they will create new employment opportunities. 400+ Shopkeepers using KD services."
+                    </p>
+                </div>
+                <!-- Media Card 2 -->
+                <div class="border-2 border-black p-6 hover:bg-[#FFD300] transition duration-300 group">
+                    <p class="text-xs font-bold text-gray-500 group-hover:text-black mb-2 uppercase">March 4, 2022</p>
+                    <h3 class="text-2xl font-black mb-4 uppercase">Dainik Kamyab</h3>
+                    <p class="text-sm font-medium leading-relaxed group-hover:text-black">
+                        "KD Home Delivery service under the banner of Vocal for Local campaign. Delivering vegetables, fruits, stationery, medicines etc from chosen shops."
+                    </p>
+                </div>
+                <!-- Media Card 3 -->
+                <div class="border-2 border-black p-6 hover:bg-[#FFD300] transition duration-300 group">
+                    <p class="text-xs font-bold text-gray-500 group-hover:text-black mb-2 uppercase">March 4, 2022</p>
+                    <h3 class="text-2xl font-black mb-4 uppercase">Bikana Samvad</h3>
+                    <p class="text-sm font-medium leading-relaxed group-hover:text-black">
+                        "During COVID-19 when businesses were shutdown, KD was helping shopkeepers deliver products safely within 30 mins with nominal charges."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS (Yellow Section for Impact) -->
+    <section id="testimonials" class="py-24 bg-[#FFD300] text-black">
+        <div class="container mx-auto px-6 md:px-12">
+            <h2 class="text-4xl font-black mb-16 text-center uppercase">Trusted by Millions</h2>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Review Card -->
+                <div class="bg-black text-white p-8 relative shadow-2xl transform hover:-translate-y-2 transition duration-300">
+                    <div class="text-[#FFD300] text-6xl font-serif absolute -top-6 left-6 opacity-50">"</div>
+                    <p class="text-gray-300 font-medium mb-6 mt-4 relative z-10 leading-relaxed">
+                        Service was really quick due to their proper team management, I got good freshly baked tasty pizza at home within 20 mins.
+                    </p>
+                    <div class="flex items-center gap-3 pt-4 border-t border-gray-800">
+                        <div class="w-10 h-10 bg-[#FFD300] text-black rounded-full flex items-center justify-center font-bold text-xs">VG</div>
+                        <div>
+                            <p class="font-bold text-sm">Vipin Goyal</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review Card -->
+                <div class="bg-black text-white p-8 relative shadow-2xl mt-8 md:mt-0 transform hover:-translate-y-2 transition duration-300">
+                    <div class="text-[#FFD300] text-6xl font-serif absolute -top-6 left-6 opacity-50">"</div>
+                    <p class="text-gray-300 font-medium mb-6 mt-4 relative z-10 leading-relaxed">
+                        Five reasons to be rated five starred - Punctuality, Integrity, Hygiene, Quality assurance and Transparency. Wow effect!
+                    </p>
+                    <div class="flex items-center gap-3 pt-4 border-t border-gray-800">
+                        <div class="w-10 h-10 bg-[#FFD300] text-black rounded-full flex items-center justify-center font-bold text-xs">AS</div>
+                        <div>
+                            <p class="font-bold text-sm">Ashok Soni</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review Card -->
+                <div class="bg-black text-white p-8 relative shadow-2xl transform hover:-translate-y-2 transition duration-300">
+                    <div class="text-[#FFD300] text-6xl font-serif absolute -top-6 left-6 opacity-50">"</div>
+                    <p class="text-gray-300 font-medium mb-6 mt-4 relative z-10 leading-relaxed">
+                        KD is always on time. No Limit. They ask for your preference of shops. A huge help during the pandemic.
+                    </p>
+                    <div class="flex items-center gap-3 pt-4 border-t border-gray-800">
+                        <div class="w-10 h-10 bg-[#FFD300] text-black rounded-full flex items-center justify-center font-bold text-xs">KR</div>
+                        <div>
+                            <p class="font-bold text-sm">Kuldeep Raj</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA (New Section for Conversion) -->
+    <section class="py-20 bg-white border-t border-gray-200">
+        <div class="container mx-auto px-6 md:px-12 text-center">
+            <h2 class="text-4xl lg:text-6xl font-black mb-6 uppercase">Ready to Ship?</h2>
+            <p class="text-xl text-gray-600 mb-8 max-w-xl mx-auto">Join thousands of people using YeloFast for their daily needs across the country.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                 <a href="https://play.google.com/store/search?q=yelofast&c=apps" target="_blank" class="flex items-center justify-center gap-3 bg-black text-white px-8 py-4 rounded-md font-bold text-lg hover:bg-gray-800 transition shadow-xl">
+                    <i class="fab fa-google-play text-[#FFD300]"></i>
+                    <span>Download Now</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black text-white pt-24 pb-12 border-t-8 border-[#FFD300]">
+        <div class="container mx-auto px-6 md:px-12">
+            <div class="grid md:grid-cols-4 gap-12 mb-20">
+                <div class="col-span-1 md:col-span-2 pr-12">
+                    <div class="flex items-center gap-2 mb-8">
+                        <div class="w-8 h-8 bg-[#FFD300] rounded flex items-center justify-center text-black font-black">Y</div>
+                        <span class="text-3xl font-black uppercase tracking-tighter">Yelo<span class="text-[#FFD300]">Fast</span></span>
+                    </div>
+                    <p class="text-gray-500 max-w-sm mb-8 font-medium">
+                        Redefining urban logistics across India. Infrastructure for local commerce to thrive in the digital age.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-12 h-12 border border-gray-800 rounded-full flex items-center justify-center hover:bg-[#FFD300] hover:text-black hover:border-[#FFD300] transition"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="w-12 h-12 border border-gray-800 rounded-full flex items-center justify-center hover:bg-[#FFD300] hover:text-black hover:border-[#FFD300] transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-12 h-12 border border-gray-800 rounded-full flex items-center justify-center hover:bg-[#FFD300] hover:text-black hover:border-[#FFD300] transition"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-white uppercase tracking-widest mb-8 text-sm border-b-2 border-[#FFD300] pb-2 inline-block">Company</h4>
+                    <ul class="space-y-4 text-gray-500 font-medium text-sm">
+                        <li><a href="#" class="hover:text-[#FFD300] transition">About Us</a></li>
+                        <li><a href="#" class="hover:text-[#FFD300] transition">Careers</a></li>
+                        <li><a href="#" class="hover:text-[#FFD300] transition">Media & Press</a></li>
+                        <li><a href="#" class="hover:text-[#FFD300] transition">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-white uppercase tracking-widest mb-8 text-sm border-b-2 border-[#FFD300] pb-2 inline-block">Contact</h4>
+                    <ul class="space-y-4 text-gray-500 font-medium text-sm">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-map-marker-alt mt-1 text-[#FFD300]"></i>
+                            <span>1-D-15, Sector-1, JNV Colony,<br>Bikaner, Rajasthan</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-envelope text-[#FFD300]"></i>
+                            <a href="mailto:support@yelofast.com" class="hover:text-white">support@yelofast.com</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-phone text-[#FFD300]"></i>
+                            <span>+91 8094 693 693</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-phone text-[#FFD300]"></i>
+                            <span>+91 7665 078 850</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-900 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-600 font-bold uppercase tracking-widest">
+                <p>&copy; 2025 Kundandeep Solutions Pvt. Ltd.</p>
+                <div class="flex gap-8 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white">Terms</a>
+                    <a href="#" class="hover:text-white">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Force page to start at top (Home) on refresh
+        if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+        }
+        window.onload = function() {
+            window.scrollTo(0, 0);
+        };
+    </script>
+
+</body>
+</html>
